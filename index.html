@@ -8,7 +8,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+JP:wght@300;400&family=Zen+Kurenaido&display=swap');
 :root{--void:#050A18;--deep:#080F2A;--abyss:#0B1540;--surface:#1A2A6C;--omega:#4B8BFF;--nayuta:#A8C8FF;--memo:#FFE8B0;--glitch1:#FF3CAC;--glitch2:#00F5FF;--text:#C8D8FF;--dim:#4A5A8A;--ok:#7BFFB0;--warn:#FFB347;}
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--void);color:var(--text);font-family:'Noto Sans JP',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;}
+body{background:var(--void);color:var(--text);font-family:'Noto Sans JP',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;overscroll-behavior:none;}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1px 1px at 15% 25%,rgba(168,200,255,.5) 0%,transparent 100%),radial-gradient(1px 1px at 75% 12%,rgba(168,200,255,.35) 0%,transparent 100%),radial-gradient(2px 2px at 40% 55%,rgba(255,255,255,.2) 0%,transparent 100%),radial-gradient(1px 1px at 88% 68%,rgba(168,200,255,.4) 0%,transparent 100%),radial-gradient(1px 1px at 55% 82%,rgba(168,200,255,.3) 0%,transparent 100%),radial-gradient(2px 2px at 30% 70%,rgba(255,255,255,.15) 0%,transparent 100%),radial-gradient(1px 1px at 62% 38%,rgba(168,200,255,.45) 0%,transparent 100%);}
 .wrap{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:32px 20px 100px;}
 .hero{display:flex;align-items:flex-end;gap:28px;margin-bottom:44px;flex-wrap:wrap;}
@@ -197,8 +197,8 @@ function initGrid(){
         const inp=document.createElement('input');
         inp.maxLength=1;inp.autocomplete='off';inp.spellcheck=false;
         inp.dataset.r=r;inp.dataset.c=c;
-        inp.addEventListener('mousedown',e=>{e.preventDefault();onCC(r,c);inp.focus();});
-        inp.addEventListener('focus',()=>onCC(r,c));
+        inp.addEventListener('mousedown',e=>{e.preventDefault();onCC(r,c);inp.focus({preventScroll:true});});
+        inp.addEventListener('focus',e=>{e.preventDefault();onCC(r,c);});
         inp.addEventListener('input',e=>onInp(e,r,c));
         inp.addEventListener('keydown',e=>onKD(e,r,c));
         cell.appendChild(inp);
